@@ -1,0 +1,445 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: radial-gradient(circle at top, #1e293b 0%, var(--background) 100%);
+}
+
+.game-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  letter-spacing: -0.05em;
+  text-shadow: 0 4px 20px rgba(96, 165, 250, 0.2);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+@media (min-width: 1024px) {
+  .game-layout {
+    grid-template-columns: 350px 1fr;
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Scoreboard Panel */
+.scoreboard {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.scoreboard::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.score-main {
+  text-align: center;
+}
+
+.score-main h2 {
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.score-numbers {
+  font-size: 4rem;
+  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  color: var(--primary);
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.score-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  text-align: center;
+}
+
+.stat-box {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+}
+
+.overs-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.5rem;
+  justify-content: center;
+}
+
+.ball-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ball-indicator.played {
+  background: var(--primary);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.ball-indicator.wicket {
+  background: var(--danger);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.ball-indicator.current {
+  background: #f59e0b;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Controls Panel */
+.controls-panel {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+}
+
+.batting-styles {
+  display: flex;
+  gap: 1rem;
+}
+
+.batting-styles button {
+  flex: 1;
+}
+
+.action-area {
+  margin-top: 1rem;
+}
+
+.action-btn {
+  width: 100%;
+  font-size: 1.25rem;
+  padding: 1rem;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Power Bar */
+.power-section {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.power-bar-container {
+  width: 100%;
+  height: 40px;
+  background: #1e293b;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.power-segment {
+  height: 100%;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  color: white;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.power-slider {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 8px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+  z-index: 10;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Game Area */
+.main-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.game-canvas-container {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  background: #4ade80; /* Fallback grass */
+  border: 4px solid rgba(255,255,255,0.1);
+}
+
+/* The actual field drawing uses CSS gradients and absolutely positioned elements for simplicity */
+.field {
+  width: 100%;
+  height: 100%;
+  background: repeating-radial-gradient(
+    circle at 50% 10%, 
+    #4ade80 0, 
+    #4ade80 40px, 
+    #22c55e 40px, 
+    #22c55e 80px
+  );
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.6);
+}
+
+.pitch-rect {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  left: 38%;
+  right: 38%;
+  background: #d4b483;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.2), 0 0 30px rgba(0,0,0,0.3);
+}
+
+.crease-top { position: absolute; top: 10%; left: 0; right: 0; height: 2px; background: white; }
+.crease-bottom { position: absolute; bottom: 10%; left: 0; right: 0; height: 2px; background: white; }
+
+.stumps-top { 
+  position: absolute; 
+  top: 0%; 
+  left: 50%; 
+  width: 15px; 
+  height: 25px; 
+  background: transparent; 
+  transform: translateX(-50%); 
+  display: flex; 
+  justify-content: space-between; 
+}
+.stumps-bottom { 
+  position: absolute; 
+  bottom: 0%; 
+  left: 50%; 
+  width: 24px; 
+  height: 50px; 
+  background: transparent; 
+  transform: translateX(-50%); 
+  display: flex; 
+  justify-content: space-between; 
+  z-index: 4;
+}
+
+.stump { 
+  width: 25%; 
+  height: 100%; 
+  background: #fcd34d; 
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset -1px 0 3px rgba(0,0,0,0.5), 2px 2px 4px rgba(0,0,0,0.3); 
+}
+
+/* Sprites */
+.batsman {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  width: 50px;
+  height: 80px;
+  transform: translateX(-50%);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 5;
+}
+
+.batsman.batting {
+  transform: translateX(-50%) rotate(-20deg) scale(1.1);
+}
+
+.ball {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 30% 30%, #ef4444, #991b1b);
+  border-radius: 50%;
+  box-shadow: 2px 5px 10px rgba(0,0,0,0.5);
+  z-index: 10;
+  opacity: 0;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* Result Overlay */
+.result-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease;
+}
+
+.result-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: white;
+  text-shadow: 0 0 20px currentColor;
+  margin-bottom: 2rem;
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.result-text.six { color: #f59e0b; }
+.result-text.four { color: #3b82f6; }
+.result-text.wicket { color: #ef4444; }
+.result-text.dot { color: #94a3b8; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Commentary */
+.commentary-box {
+  padding: 1.5rem;
+  font-size: 1.125rem;
+  font-style: italic;
+  border-left: 4px solid var(--primary);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), transparent);
+}
+
+.commentary-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.commentary-text {
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-10px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.batsman-body {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 60%;
+  height: 80%;
+  background: linear-gradient(180deg, #1e3a8a, #3b82f6);
+  border-radius: 20px 20px 5px 5px;
+  box-shadow: inset 0 -10px 10px rgba(0,0,0,0.3);
+}
+.batsman-head {
+  position: absolute;
+  top: 0;
+  left: 30%;
+  width: 40%;
+  height: 25%;
+  background: #fbcfe8; /* skin color */
+  border-radius: 50%;
+  z-index: 2;
+  border: 4px solid #1e3a8a; /* helmet */
+}
+.batsman-bat {
+  position: absolute;
+  bottom: 0px;
+  left: -15px;
+  width: 12px;
+  height: 65px;
+  background: linear-gradient(90deg, #fcd34d, #d97706);
+  border-radius: 5px;
+  transform-origin: top center;
+  transform: rotate(-15deg);
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 3;
+  box-shadow: inset -2px 0 5px rgba(0,0,0,0.3);
+}
+.batsman.batting .batsman-bat {
+  transform: rotate(100deg) translate(-25px, -15px);
+}
